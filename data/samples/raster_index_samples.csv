@@ -1,0 +1,7 @@
+grid_cell_id,index_name,value,captured_at
+1,ndvi,0.72,2026-01-15
+1,ndwi,0.41,2026-01-15
+1,forest_cover,0.84,2026-01-15
+2,ndvi,0.58,2026-01-15
+2,ndwi,0.22,2026-01-15
+2,fragmentation,0.36,2026-01-15

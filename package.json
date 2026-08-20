@@ -1,0 +1,45 @@
+{
+  "name": "tipeshwar-living-forest-twin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:api": "cd backend && .venv/bin/uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+    "db:init": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.init_db",
+    "db:grid": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.create_grid --resolution-m 500",
+    "db:osm": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.ingest_osm",
+    "db:features": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.update_grid_features",
+    "db:fire": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.update_fire_exposure",
+    "db:raster": "cd backend && PYTHONPATH=. .venv/bin/python -m app.ingestion.update_raster_features",
+    "data:download-tigers": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.download_gbif_camera_traps --output-dir data/raw/camera_traps --limit 25",
+    "ml:camera-plan": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.camera_classifier --data-dir data/raw/camera_traps --output models/camera_classifier_training_plan.md",
+    "ml:audit-data": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.dataset_audit",
+    "ml:prepare-manifests": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.prepare_camera_manifests",
+    "ml:download-rajaji": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.download_manifest_images --dataset rajaji",
+    "ml:download-wcs-sample": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.download_manifest_images --dataset wcs --per-label 25",
+    "ml:download-wcs-200": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.download_manifest_images --dataset wcs --per-label 200 --timeout 20",
+    "ml:image-report": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.local_image_report",
+    "ml:build-imagefolder": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.build_local_imagefolder",
+    "ml:train-resnet18": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.train_resnet18",
+    "ml:evaluate-resnet18": "PYTHONPATH=backend backend/.venv/bin/python -m app.ml.evaluate_resnet18",
+    "test:api": "cd backend && PYTHONPATH=. .venv/bin/python -m unittest discover tests",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.468.0",
+    "maplibre-gl": "^6.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@types/three": "^0.185.4",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.11"
+  }
+}

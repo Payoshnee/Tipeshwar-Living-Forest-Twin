@@ -1,0 +1,72 @@
+datasets:
+  - id: osm_tipeshwar_context
+    name: OpenStreetMap Tipeshwar Context
+    status: implemented_ingestion
+    source: https://overpass-api.de/api/interpreter
+    local_path: PostGIS table osm_feature
+    evidence_class: OBSERVED
+    used_for:
+      - road_exposure
+      - settlement_exposure
+      - water_proximity
+      - forest_context
+    notes: "Fetched at runtime using backend/app/ingestion/ingest_osm.py."
+
+  - id: firms_tipeshwar_fire
+    name: NASA FIRMS Fire Detections
+    status: ingestion_ready_needs_download
+    source: https://firms.modaps.eosdis.nasa.gov/
+    local_path: data/raw/firms_tipeshwar.csv
+    evidence_class: OBSERVED
+    used_for:
+      - fire_exposure
+      - disturbance_context
+    notes: "Download CSV for the Tipeshwar bounding box, then run ingest_firms.py."
+
+  - id: sentinel2_indices
+    name: Sentinel-2 Derived Raster Indices
+    status: interface_ready_needs_raster_processing
+    source: https://dataspace.copernicus.eu/
+    local_path: data/processed/raster_index_samples.csv
+    evidence_class: DERIVED
+    used_for:
+      - ndvi
+      - ndwi
+      - forest_cover
+      - fragmentation
+    notes: "Current ingestion expects per-grid-cell CSV samples. Rasterio/GDAL extraction is the next implementation step."
+
+  - id: camera_trap_lila
+    name: LILA BC Camera-Trap Images
+    status: planned_needs_dataset_selection
+    source: https://lila.science/datasets/
+    local_path: data/raw/camera_traps/
+    evidence_class: OBSERVED
+    used_for:
+      - wildlife_observation_pipeline
+      - classifier_training
+    notes: "Must verify licenses, classes, geography and class balance before training."
+
+  - id: gbif_rajaji_tiger_camera_traps
+    name: Camera trap database of Tiger from Rajaji National Park
+    status: downloader_implemented
+    source: https://www.gbif.org/dataset/e61455a4-352d-4c55-83ea-dbca254e3b29
+    local_path: data/raw/camera_traps/tiger
+    evidence_class: OBSERVED
+    license: CC BY-NC 4.0
+    used_for:
+      - tiger_class_images
+      - camera_classifier_training_seed
+    notes: "Downloaded through backend/app/ml/download_gbif_camera_traps.py. Non-commercial license; attribution required."
+
+  - id: synthetic_tpath_ensemble
+    name: T-Path Synthetic Movement Ensemble
+    status: implemented_local_model
+    source: backend/app/simulation.py
+    local_path: API response /api/scenarios/{scenario}
+    evidence_class: SIMULATED
+    used_for:
+      - movement_consensus
+      - conflict_exposure
+      - scenario_comparison
+    notes: "Not real tiger telemetry."
